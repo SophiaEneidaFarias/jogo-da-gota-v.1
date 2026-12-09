@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cakpimqofsvtn"]
+
+[ext_resource type="Texture2D" uid="uid://fho8ka88xpqe" path="res://krita/rampa piso.png" id="1_dxonq"]
+[ext_resource type="Texture2D" uid="uid://cp4nc3e1p2hom" path="res://krita/céu1.png" id="1_st5yy"]
+[ext_resource type="PackedScene" uid="uid://dvlwxxrysfdjb" path="res://prota.tscn" id="3_gw15y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vtqy"]
+size = Vector2(570.14734, 1701.8708)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5jlx"]
+size = Vector2(1626.5, 20)
+
+[node name="Node2D" type="Node2D" unique_id=1215001826]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1213573650]
+
+[node name="Céu" type="Sprite2D" parent="Sprite2D" unique_id=1505813888]
+position = Vector2(1019.99994, 182)
+scale = Vector2(0.5917902, 0.18548384)
+texture = ExtResource("1_st5yy")
+
+[node name="RampaPiso" type="Sprite2D" parent="Sprite2D" unique_id=1278822933]
+position = Vector2(1032.9, 431)
+scale = Vector2(0.58785635, 0.264)
+texture = ExtResource("1_dxonq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1846643543]
+position = Vector2(528, 431)
+scale = Vector2(0.3, 0.264)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=102714583]
+position = Vector2(5033.334, 121.2121)
+scale = Vector2(0.3, 0.26400012)
+shape = SubResource("RectangleShape2D_0vtqy")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=487385469]
+position = Vector2(-224, 50)
+scale = Vector2(0.3, 0.264)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1526936548]
+position = Vector2(4725.833, 1810.6062)
+scale = Vector2(3.3333333, 3.787879)
+shape = SubResource("RectangleShape2D_g5jlx")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1541801797]
+polygon = PackedVector2Array(753.3333, 882.5758, 3396.6665, 1803.0304, 749.99994, 1507.5758)
+
+[node name="Node2D" parent="." unique_id=163049921 instance=ExtResource("3_gw15y")]
+position = Vector2(-409, -114)

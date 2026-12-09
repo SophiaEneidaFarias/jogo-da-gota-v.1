@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dvlwxxrysfdjb"]
+
+[ext_resource type="Script" uid="uid://bwmsb14tgdntv" path="res://jogador_body.gd" id="1_ksavl"]
+[ext_resource type="Texture2D" uid="uid://ipajyrh636io" path="res://protagonista/tinta de teste 1.png" id="2_hxm54"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0duit"]
+radius = 182.5
+height = 365.0
+
+[node name="Node2D" type="Node2D" unique_id=163049921]
+
+[node name="jogador_body" type="CharacterBody2D" parent="." unique_id=1564497166]
+script = ExtResource("1_ksavl")
+
+[node name="Sprite2D" type="Sprite2D" parent="jogador_body" unique_id=1273068665]
+texture_filter = 1
+position = Vector2(465, 250)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_hxm54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jogador_body" unique_id=241721896]
+position = Vector2(466, 224)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("CapsuleShape2D_0duit")

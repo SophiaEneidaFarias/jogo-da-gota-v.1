@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bnxjcfhkuwv6p"]
+
+[ext_resource type="Texture2D" path="res://krita/cenario 1.png" id="1_8xuhg"]
+[ext_resource type="Texture2D" path="res://krita/céu1.png" id="1_qluxc"]
+[ext_resource type="Script" uid="uid://yftwcanwdht1" path="res://area_2d.gd" id="2_snvwx"]
+[ext_resource type="PackedScene" uid="uid://dvlwxxrysfdjb" path="res://prota.tscn" id="4_ek83b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0duit"]
+size = Vector2(57, 173)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vtqy"]
+size = Vector2(1093, 59)
+
+[node name="Node2D" type="Node2D" unique_id=894332139]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1489012595]
+
+[node name="Céu" type="Sprite2D" parent="." unique_id=1065980972]
+position = Vector2(575.99994, 67.75)
+scale = Vector2(0.32896233, 0.14737904)
+texture = ExtResource("1_qluxc")
+
+[node name="Cenario1" type="Sprite2D" parent="." unique_id=2041413130]
+position = Vector2(577, 348)
+scale = Vector2(0.32753703, 0.38306454)
+texture = ExtResource("1_8xuhg")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1082059851]
+script = ExtResource("2_snvwx")
+proxima_cena = "uid://ohnkurrjn5ut"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=231575846]
+position = Vector2(1122.5, 250.5)
+shape = SubResource("RectangleShape2D_0duit")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=244415594]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1902208717]
+position = Vector2(540.5, 339)
+shape = SubResource("RectangleShape2D_0vtqy")
+
+[node name="Node2D" parent="." unique_id=163049921 instance=ExtResource("4_ek83b")]
+position = Vector2(-376, -30)
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
