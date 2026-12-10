@@ -1,3 +1,59 @@
 [gd_scene format=3 uid="uid://bqguggbqoaljj"]
 
+[ext_resource type="Texture2D" uid="uid://b0qpgm65tc11b" path="res://krita/céus/céu claro 1.png" id="1_jsjuw"]
+[ext_resource type="Texture2D" uid="uid://j4hyuio0i54r" path="res://krita/cenarios/cenario 3.png" id="2_i285x"]
+[ext_resource type="Texture2D" uid="uid://dj85o05o17qkk" path="res://krita/cenarios/cenario 2.png" id="3_tt36c"]
+[ext_resource type="Texture2D" uid="uid://bu67re0kdp7ui" path="res://krita/blocos e armadilhas/blocos/azul.png" id="4_kcwkf"]
+[ext_resource type="Texture2D" uid="uid://blgb6ka8f4djk" path="res://krita/blocos e armadilhas/blocos/marrom.png" id="5_p87hl"]
+[ext_resource type="Texture2D" uid="uid://soongnrbkkwr" path="res://krita/blocos e armadilhas/blocos/rosa.png" id="6_5jwje"]
+[ext_resource type="Texture2D" uid="uid://c8d6gfg7osurg" path="res://krita/blocos e armadilhas/blocos/vermelho.png" id="7_yog10"]
+[ext_resource type="Texture2D" uid="uid://bayq3xvo0to1b" path="res://krita/céus/sol.png" id="8_glq07"]
+
 [node name="Node2D" type="Node2D" unique_id=346425094]
+
+[node name="CéuClaro1" type="Sprite2D" parent="." unique_id=1076121389]
+position = Vector2(3310.0002, 108)
+scale = Vector2(1.9216077, 1)
+texture = ExtResource("1_jsjuw")
+
+[node name="Cenario3" type="Sprite2D" parent="." unique_id=1105093362]
+position = Vector2(4800, 965)
+texture = ExtResource("2_i285x")
+
+[node name="Cenario2" type="Sprite2D" parent="." unique_id=904903677]
+position = Vector2(1169, 1228)
+texture = ExtResource("3_tt36c")
+
+[node name="Azul" type="Sprite2D" parent="." unique_id=1350856278]
+position = Vector2(1736, 1001)
+scale = Vector2(0.5330673, 0.5528226)
+texture = ExtResource("4_kcwkf")
+
+[node name="Marrom" type="Sprite2D" parent="." unique_id=1258664636]
+position = Vector2(2301.0002, 1205.9998)
+rotation = -0.37350047
+scale = Vector2(0.5627138, 0.6784274)
+texture = ExtResource("5_p87hl")
+
+[node name="Rosa" type="Sprite2D" parent="." unique_id=1412815394]
+position = Vector2(2897, 1396)
+scale = Vector2(0.5132554, 0.5316533)
+texture = ExtResource("6_5jwje")
+
+[node name="Vermelho" type="Sprite2D" parent="." unique_id=1084956646]
+position = Vector2(3755, 1321)
+rotation = -0.30543262
+scale = Vector2(0.81573564, 0.64262176)
+skew = -0.2635447
+texture = ExtResource("7_yog10")
+
+[node name="Vermelho2" type="Sprite2D" parent="." unique_id=1600957552]
+position = Vector2(4653.5806, 922.46277)
+rotation = -0.30543262
+scale = Vector2(0.6200737, 0.3556719)
+texture = ExtResource("7_yog10")
+
+[node name="Sol" type="Sprite2D" parent="." unique_id=1690715772]
+position = Vector2(5364.5, 398.5)
+scale = Vector2(0.93024194, 0.93700117)
+texture = ExtResource("8_glq07")

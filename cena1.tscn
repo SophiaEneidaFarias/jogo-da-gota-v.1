@@ -1,3 +1,14 @@
 [gd_scene format=3 uid="uid://bwhiakcsy7e5j"]
 
+[ext_resource type="Texture2D" uid="uid://dj85o05o17qkk" path="res://krita/cenarios/cenario 2.png" id="1_j7yu6"]
+[ext_resource type="Texture2D" uid="uid://j4hyuio0i54r" path="res://krita/cenarios/cenario 3.png" id="2_smt6k"]
+
 [node name="Node2D" type="Node2D" unique_id=14087457]
+
+[node name="Cenario2" type="Sprite2D" parent="." unique_id=175815056]
+position = Vector2(1070, 875)
+texture = ExtResource("1_j7yu6")
+
+[node name="Cenario3" type="Sprite2D" parent="." unique_id=1740115197]
+position = Vector2(4355, 1135)
+texture = ExtResource("2_smt6k")
