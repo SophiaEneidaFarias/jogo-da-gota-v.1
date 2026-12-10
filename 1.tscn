@@ -1,45 +1,218 @@
-[gd_scene format=3 uid="uid://bnxjcfhkuwv6p"]
+[gd_scene format=3 uid="uid://b82c7b1ih2o5m"]
 
-[ext_resource type="Texture2D" path="res://krita/cenario 1.png" id="1_8xuhg"]
-[ext_resource type="Texture2D" path="res://krita/céu1.png" id="1_qluxc"]
-[ext_resource type="Script" uid="uid://yftwcanwdht1" path="res://area_2d.gd" id="2_snvwx"]
-[ext_resource type="PackedScene" uid="uid://dvlwxxrysfdjb" path="res://prota.tscn" id="4_ek83b"]
+[ext_resource type="Texture2D" uid="uid://5eqbdi1tloft" path="res://krita/tinta de teste.png" id="1_8xuhg"]
+[ext_resource type="Texture2D" uid="uid://b0qpgm65tc11b" path="res://krita/céus/céu claro 1.png" id="1_ek83b"]
+[ext_resource type="Texture2D" uid="uid://dyuup1yybjvmp" path="res://krita/cenarios/cenario 1.png" id="1_snvwx"]
+[ext_resource type="Texture2D" uid="uid://bnh826hamf6xt" path="res://krita/nuvens/nuvem1.png" id="2_e348n"]
+[ext_resource type="Script" uid="uid://dhyy7w7ikrm5" path="res://character_body_2d.gd" id="2_qluxc"]
+[ext_resource type="Texture2D" uid="uid://c214a6bdlbhth" path="res://krita/nuvens/nuvem2.png" id="3_cckd2"]
+[ext_resource type="Texture2D" uid="uid://bayq3xvo0to1b" path="res://krita/céus/sol.png" id="4_rr1cv"]
+[ext_resource type="Texture2D" uid="uid://dygb02neagejh" path="res://krita/nuvens/nuvem3.png" id="5_x8dme"]
+[ext_resource type="Texture2D" uid="uid://bay3q4wjtep3u" path="res://krita/flores/lilas.png" id="8_ny3fp"]
+[ext_resource type="Texture2D" uid="uid://b805qdtc8x7rc" path="res://krita/arvores/arvore fundo 1.png" id="8_r6thl"]
+[ext_resource type="Texture2D" uid="uid://bm0w0cex1qy3s" path="res://krita/flores/verde.png" id="9_r6thl"]
+[ext_resource type="Texture2D" uid="uid://cjyjbjbwaiwnc" path="res://krita/arvores/arvore 1.png" id="10_5eqyn"]
+[ext_resource type="Texture2D" uid="uid://pg4ui08xmgnv" path="res://krita/arbustos/2.png" id="10_vf25m"]
+[ext_resource type="Texture2D" uid="uid://dvaw5pa2g25tb" path="res://krita/arvores/arvore 2.png" id="11_vf25m"]
+[ext_resource type="Texture2D" uid="uid://pudakehjh256" path="res://krita/arbustos/1.png" id="13_ny3fp"]
+[ext_resource type="Texture2D" uid="uid://3vdq128gjska" path="res://krita/arbustos/4.png" id="16_xt2ie"]
+[ext_resource type="Texture2D" uid="uid://bgqbmt4hs7iu" path="res://krita/arbustos/3.png" id="17_pdvx0"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0duit"]
-size = Vector2(57, 173)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3jvj"]
+size = Vector2(5047.5, 105)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vtqy"]
-size = Vector2(1093, 59)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gq686"]
+size = Vector2(673.0033, 1077.6522)
 
-[node name="Node2D" type="Node2D" unique_id=894332139]
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_b3jvj"]
+points = PackedVector2Array(-8.203125, -52.653076, 4.1015625, -54.489807, 18.75, -48.979614, 31.054688, -37.346954, 34.570313, -28.163269, 37.5, -14.0816345, 31.640625, 5.510193, 26.367188, 12.244904, 25.78125, 33.06122, -0.5859375, 33.06122, -26.953125, 32.448975, -26.367188, 9.795898, -31.054688, 3.0612183, -36.328125, -17.142853, -33.984375, -29.387756, -45.703117, -37.346954, -39.843742, -42.244904, -41.601555, -59.387756, -22.265625, -59.387756, -19.921875, -67.346954)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1489012595]
+[node name="cena 1" type="Node2D" unique_id=1012908787]
+metadata/_edit_vertical_guides_ = [-673.0]
 
-[node name="Céu" type="Sprite2D" parent="." unique_id=1065980972]
-position = Vector2(575.99994, 67.75)
-scale = Vector2(0.32896233, 0.14737904)
-texture = ExtResource("1_qluxc")
+[node name="Parallax2D ceu" type="Parallax2D" parent="." unique_id=388140270]
+scroll_scale = Vector2(0.05, 1)
 
-[node name="Cenario1" type="Sprite2D" parent="." unique_id=2041413130]
-position = Vector2(577, 348)
-scale = Vector2(0.32753703, 0.38306454)
+[node name="ceu2" type="Sprite2D" parent="Parallax2D ceu" unique_id=703826561]
+position = Vector2(3166, 99.00001)
+scale = Vector2(0.60954, 0.46790144)
+texture = ExtResource("1_ek83b")
+
+[node name="ceu" type="Sprite2D" parent="Parallax2D ceu" unique_id=1612392580]
+position = Vector2(1020, 81.000015)
+scale = Vector2(0.6291334, 0.45302424)
+texture = ExtResource("1_ek83b")
+
+[node name="Parallax2D sol" type="Parallax2D" parent="." unique_id=382093277]
+scroll_scale = Vector2(0.5, 1)
+
+[node name="sol" type="Sprite2D" parent="Parallax2D sol" unique_id=671311857]
+position = Vector2(2920, 146.99988)
+scale = Vector2(0.5770161, 0.4903079)
+texture = ExtResource("4_rr1cv")
+
+[node name="Parallax2Dnuvens2" type="Parallax2D" parent="." unique_id=1079955870]
+scroll_scale = Vector2(0.6, 1)
+
+[node name="nuvem4" type="Sprite2D" parent="Parallax2Dnuvens2" unique_id=395968095]
+position = Vector2(3892.0002, 65)
+scale = Vector2(0.5479839, 0.43671608)
+texture = ExtResource("5_x8dme")
+
+[node name="nuvem2" type="Sprite2D" parent="Parallax2Dnuvens2" unique_id=1671910961]
+position = Vector2(1841.9999, 122)
+scale = Vector2(0.22096771, 0.19120581)
+texture = ExtResource("3_cckd2")
+
+[node name="Parallax2Dmontanha" type="Parallax2D" parent="." unique_id=1614103366]
+scroll_scale = Vector2(0.4, 1)
+
+[node name="montanha" type="Sprite2D" parent="Parallax2Dmontanha" unique_id=1795318111]
+position = Vector2(2573, 357)
+scale = Vector2(0.47466552, 0.2526389)
+texture = ExtResource("8_r6thl")
+
+[node name="Parallax2D montanha2" type="Parallax2D" parent="." unique_id=399552333]
+scroll_scale = Vector2(0.3, 1)
+
+[node name="montanha2" type="Sprite2D" parent="Parallax2D montanha2" unique_id=563128622]
+position = Vector2(1448.0001, 364)
+scale = Vector2(0.581518, 0.24937283)
+texture = ExtResource("8_r6thl")
+
+[node name="Parallax2D nuvens" type="Parallax2D" parent="." unique_id=1301794761]
+scroll_scale = Vector2(0.8, 1)
+
+[node name="nuvem3" type="Sprite2D" parent="Parallax2D nuvens" unique_id=213139327]
+position = Vector2(2857, 74)
+rotation = 3.1415927
+scale = Vector2(0.53463453, -0.3763165)
+texture = ExtResource("2_e348n")
+
+[node name="nuvem" type="Sprite2D" parent="Parallax2D nuvens" unique_id=1579779081]
+position = Vector2(1074, 32)
+scale = Vector2(0.24203631, 0.17973204)
+texture = ExtResource("2_e348n")
+
+[node name="Parallax2D fundo_arvore" type="Parallax2D" parent="." unique_id=1760815127]
+scroll_scale = Vector2(1.13, 1)
+
+[node name="arvore5" type="Sprite2D" parent="Parallax2D fundo_arvore" unique_id=1967454488]
+position = Vector2(3513, 450.00003)
+scale = Vector2(0.29858875, 0.3178449)
+texture = ExtResource("11_vf25m")
+
+[node name="arvore6" type="Sprite2D" parent="Parallax2D fundo_arvore" unique_id=798458980]
+position = Vector2(3873.0002, 438)
+scale = Vector2(0.30967763, 0.2799316)
+texture = ExtResource("11_vf25m")
+
+[node name="chao" type="StaticBody2D" parent="." unique_id=747596761]
+
+[node name="Collision_chao" type="CollisionShape2D" parent="chao" unique_id=393775785]
+position = Vector2(2419.25, 655.5)
+shape = SubResource("RectangleShape2D_b3jvj")
+
+[node name="flor2" type="Sprite2D" parent="chao/Collision_chao" unique_id=486356010]
+position = Vector2(-721.25, -132.5)
+scale = Vector2(0.17967111, 0.12305325)
+texture = ExtResource("8_ny3fp")
+
+[node name="flor" type="Sprite2D" parent="chao/Collision_chao" unique_id=395269650]
+position = Vector2(-1610.25, -146.50006)
+rotation = -0.56406665
+scale = Vector2(0.13853514, 0.119007505)
+texture = ExtResource("9_r6thl")
+
+[node name="chao2" type="Sprite2D" parent="chao/Collision_chao" unique_id=1139914990]
+position = Vector2(781.31836, 46.499695)
+scale = Vector2(0.99277586, 0.38097048)
+texture = ExtResource("1_snvwx")
+
+[node name="chao3" type="Sprite2D" parent="chao/Collision_chao" unique_id=733364899]
+position = Vector2(3949.7275, 45.499695)
+scale = Vector2(0.81143373, 0.38902733)
+texture = ExtResource("1_snvwx")
+
+[node name="chao1" type="Sprite2D" parent="chao/Collision_chao" unique_id=952381715]
+position = Vector2(-2377.995, 50.5)
+scale = Vector2(0.81143373, 0.3780546)
+texture = ExtResource("1_snvwx")
+
+[node name="preda" type="Sprite2D" parent="chao/Collision_chao" unique_id=1151053187]
+position = Vector2(-2807.25, 15.5)
+scale = Vector2(0.5987904, 0.6622007)
+texture = ExtResource("8_r6thl")
+
+[node name="Collision_preda" type="CollisionShape2D" parent="chao" unique_id=891553661]
+position = Vector2(-224, 248)
+scale = Vector2(0.59879035, 0.6622007)
+shape = SubResource("RectangleShape2D_gq686")
+
+[node name="arvore" type="Sprite2D" parent="chao" unique_id=276997147]
+position = Vector2(910, 440)
+scale = Vector2(0.25725806, 0.2522805)
+texture = ExtResource("10_5eqyn")
+
+[node name="arbusto2" type="Sprite2D" parent="chao" unique_id=489310159]
+position = Vector2(1778, 564)
+scale = Vector2(0.3530241, 0.4711018)
+texture = ExtResource("10_vf25m")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=243543517]
+position = Vector2(470, 352)
+scale = Vector2(1, 0.9720537)
+script = ExtResource("2_qluxc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=2022023803]
+position = Vector2(-298, 201.63492)
+scale = Vector2(1.7066667, 1.680291)
+shape = SubResource("ConvexPolygonShape2D_b3jvj")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1947221995]
+position = Vector2(-297, 200.60616)
+scale = Vector2(1.7066668, 1.680291)
 texture = ExtResource("1_8xuhg")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1082059851]
-script = ExtResource("2_snvwx")
-proxima_cena = "uid://ohnkurrjn5ut"
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=1032743691]
+position = Vector2(-66.000015, -112.13372)
+scale = Vector2(1.0402408, 0.9610081)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=231575846]
-position = Vector2(1122.5, 250.5)
-shape = SubResource("RectangleShape2D_0duit")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1048491736]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=244415594]
+[node name="Parallax2Dperto" type="Parallax2D" parent="." unique_id=1755160903]
+scroll_scale = Vector2(1.32, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1902208717]
-position = Vector2(540.5, 339)
-shape = SubResource("RectangleShape2D_0vtqy")
+[node name="arvore2" type="Sprite2D" parent="Parallax2Dperto" unique_id=77856429]
+position = Vector2(3529.9995, 529)
+scale = Vector2(0.36612904, 0.38298175)
+texture = ExtResource("11_vf25m")
 
-[node name="Node2D" parent="." unique_id=163049921 instance=ExtResource("4_ek83b")]
-position = Vector2(-376, -30)
+[node name="arvore4" type="Sprite2D" parent="Parallax2Dperto" unique_id=1109320903]
+position = Vector2(4070, 511)
+scale = Vector2(0.30453628, 0.35248002)
+texture = ExtResource("11_vf25m")
 
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[node name="arvore3" type="Sprite2D" parent="Parallax2Dperto" unique_id=244058333]
+position = Vector2(3828, 515)
+rotation = -3.1415925
+scale = Vector2(0.3447941, -0.39605755)
+texture = ExtResource("11_vf25m")
+
+[node name="arbusto" type="Sprite2D" parent="Parallax2Dperto" unique_id=1303301149]
+position = Vector2(1478.0002, 542)
+rotation = 0.098623484
+scale = Vector2(0.37442183, 0.31779355)
+texture = ExtResource("13_ny3fp")
+
+[node name="arbusto2" type="Sprite2D" parent="Parallax2Dperto" unique_id=991453381]
+position = Vector2(3626.9998, 641.00006)
+scale = Vector2(0.5350807, 0.5176739)
+texture = ExtResource("16_xt2ie")
+
+[node name="arbusto3" type="Sprite2D" parent="Parallax2Dperto" unique_id=956902530]
+position = Vector2(3844, 707)
+scale = Vector2(0.55161285, 0.54489744)
+texture = ExtResource("17_pdvx0")
