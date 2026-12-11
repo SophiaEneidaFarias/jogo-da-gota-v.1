@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dpk73017krqwn"
+path="res://.godot/imported/drum - para compor musica.mp3-c298271b7864f3801e56acffe54d57b8.mp3str"
+
+[deps]
+
+source_file="res://sounds/drum - para compor musica.mp3"
+dest_files=["res://.godot/imported/drum - para compor musica.mp3-c298271b7864f3801e56acffe54d57b8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

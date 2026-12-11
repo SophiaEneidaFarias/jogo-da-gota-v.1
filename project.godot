@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="jogo da gota"
-run/main_scene="uid://b82c7b1ih2o5m"
+run/main_scene="uid://bh0ergfvyluv8"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cs6biu8qww5m3"
+path="res://.godot/imported/aterrissar 2.mp3-8ed188bbb73f4af15af707e47a0c0c29.mp3str"
+
+[deps]
+
+source_file="res://sounds/aterrissar 2.mp3"
+dest_files=["res://.godot/imported/aterrissar 2.mp3-8ed188bbb73f4af15af707e47a0c0c29.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

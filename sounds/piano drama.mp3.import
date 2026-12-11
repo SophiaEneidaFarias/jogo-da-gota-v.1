@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b7nw0snuywg2l"
+path="res://.godot/imported/piano drama.mp3-c2962345b4fcaf4b94ae1184ea290191.mp3str"
+
+[deps]
+
+source_file="res://sounds/piano drama.mp3"
+dest_files=["res://.godot/imported/piano drama.mp3-c2962345b4fcaf4b94ae1184ea290191.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

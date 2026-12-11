@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dqitcf2asvw24"
+path="res://.godot/imported/passos 1.mp3-bfdc63fa16adbc7bfe4f861f8efb077a.mp3str"
+
+[deps]
+
+source_file="res://sounds/passos 1.mp3"
+dest_files=["res://.godot/imported/passos 1.mp3-bfdc63fa16adbc7bfe4f861f8efb077a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

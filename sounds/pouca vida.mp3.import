@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://fbxm3ym7qnw1"
+path="res://.godot/imported/pouca vida.mp3-53663b6755834aa145971ff5cb554b7e.mp3str"
+
+[deps]
+
+source_file="res://sounds/pouca vida.mp3"
+dest_files=["res://.godot/imported/pouca vida.mp3-53663b6755834aa145971ff5cb554b7e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

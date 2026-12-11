@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://vhog04r3yhf6"
+path="res://.godot/imported/ataque ou dash.mp3-0e42fd595c06143a7595ec23f209520e.mp3str"
+
+[deps]
+
+source_file="res://sounds/ataque ou dash.mp3"
+dest_files=["res://.godot/imported/ataque ou dash.mp3-0e42fd595c06143a7595ec23f209520e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

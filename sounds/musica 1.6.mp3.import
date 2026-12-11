@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://jtisugal1t4d"
+path="res://.godot/imported/musica 1.6.mp3-dd6591bb270fabebe541bb79021a03a4.mp3str"
+
+[deps]
+
+source_file="res://sounds/musica 1.6.mp3"
+dest_files=["res://.godot/imported/musica 1.6.mp3-dd6591bb270fabebe541bb79021a03a4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bw2bqai6st5c0"
+path="res://.godot/imported/teleport 1.mp3-45674d08761f9261f6845285ae52c680.mp3str"
+
+[deps]
+
+source_file="res://sounds/teleport 1.mp3"
+dest_files=["res://.godot/imported/teleport 1.mp3-45674d08761f9261f6845285ae52c680.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

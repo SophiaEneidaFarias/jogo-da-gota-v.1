@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cc4ybdp8xleho"
+path="res://.godot/imported/disparo 3.mp3-a8c81b531c5b3fabe7062053dc2dfda4.mp3str"
+
+[deps]
+
+source_file="res://sounds/disparo 3.mp3"
+dest_files=["res://.godot/imported/disparo 3.mp3-a8c81b531c5b3fabe7062053dc2dfda4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

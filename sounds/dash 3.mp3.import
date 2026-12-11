@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2bkhk4xf4qca"
+path="res://.godot/imported/dash 3.mp3-d6f60180def4634971d76dd61e492e4e.mp3str"
+
+[deps]
+
+source_file="res://sounds/dash 3.mp3"
+dest_files=["res://.godot/imported/dash 3.mp3-d6f60180def4634971d76dd61e492e4e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

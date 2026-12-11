@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b8wbr50sp368d"
+path="res://.godot/imported/musica 4.mp3-c0cb706fd8090c4c2ca37e9fe67a754a.mp3str"
+
+[deps]
+
+source_file="res://sounds/musica 4.mp3"
+dest_files=["res://.godot/imported/musica 4.mp3-c0cb706fd8090c4c2ca37e9fe67a754a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
