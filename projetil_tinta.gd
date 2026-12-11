@@ -40,19 +40,29 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	position.x += direcao * VELOCIDADE * delta
+	_revelar_blocos()
 	_tempo += delta
 	if _tempo >= TEMPO_DE_VIDA:
 		queue_free()
+
+
+# Se a cena tem blocos ocultos (cena 2), avisa que a tinta passou por aqui.
+func _revelar_blocos() -> void:
+	var gerente := get_tree().get_first_node_in_group("gerente_blocos")
+	if gerente:
+		gerente.tinta_passou(global_position, 40.0)
 
 
 func _ao_encostar(corpo: Node) -> void:
 	if corpo.is_in_group("jogador"):
 		return  # a tinta não pega no próprio protagonista
 	if corpo.is_in_group("inimigos"):
+		Musica.efeito("impacto")
 		if corpo.has_method("ficar_lento"):
 			corpo.ficar_lento()
 		queue_free()
 		return
 	if corpo is CharacterBody2D:
 		return  # ignora outros personagens
+	_revelar_blocos()  # bateu num bloco: ele aparece
 	queue_free()  # bateu no chão ou numa parede

@@ -221,7 +221,7 @@ texture = ExtResource("10_cuvrm")
 position = Vector2(9759, -337)
 scale = Vector2(0.71245354, 0.39782333)
 script = ExtResource("11_w3cry")
-proxima_cena = "uid://bdo3b66py300w"
+proxima_cena = "uid://3c1m26ce1fav"
 
 [node name="tp" type="CollisionShape2D" parent="Area2D tp" unique_id=83263493]
 position = Vector2(6269.882, 1747.0066)

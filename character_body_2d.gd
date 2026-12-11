@@ -17,6 +17,7 @@ const MARGEM_QUEDA := 400.0
 # VIDA
 const VIDA_MAXIMA := 100
 const DANO_CRISTAL := 20                # dano da armadilha de cristal
+const GOLPES_PARA_ATRAVESSAR := 2       # depois de levar dano 2 vezes do mesmo cristal, passa por ele
 const TEMPO_INVULNERAVEL := 1.0         # segundos sem levar dano depois de ser atingido
 const ESPERA_ANTES_DE_RENASCER := 1.4   # tempo da animação de morte antes de renascer
 
@@ -30,17 +31,37 @@ static var vida_atual: int = VIDA_MAXIMA
 const GRUPO_ARMADILHA_CRISTAL := "armadilha_cristal"
 
 # ---------------------------------------------------------------------------
-# BARRA DE VIDA (fica fixa no canto da tela)
-# Os arquivos de imagem têm o nome da vida PERDIDA: "-20hp.png" = perdeu 20.
-const PASTA_BARRA := "res://protagonista/barra-de-vida-e-tinta/"
-const PERDAS_DA_BARRA := [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95]
-const ESCALA_BARRA := 2.5               # tamanho da barra na tela (maior = mais larga)
+# TINTA = VIDA (é a mesma barra)
+const CUSTO_ESPIRRO := 5                # tinta gasta a cada espirro (tecla E)
+const CUSTO_PULO_DUPLO := 5             # tinta gasta no pulo duplo
 const POSICAO_BARRA := Vector2(30, 30)  # distância do canto de cima, à esquerda
-# As imagens são 150x150, mas a barra desenhada começa no pixel (7, 53) delas.
-const TAMANHO_IMAGEM_BARRA := Vector2(150, 150)
-const INICIO_BARRA_NA_IMAGEM := Vector2(7, 53)
+const BarraTinta := preload("res://barra_tinta.gd")
 
-var _barra: TextureRect
+# ---------------------------------------------------------------------------
+# DASH (tecla Ctrl)
+const DASH_VELOCIDADE := 1100.0
+const DASH_DURACAO := 0.18      # segundos
+const DASH_ESPERA := 0.6        # tempo até poder usar de novo
+
+# ---------------------------------------------------------------------------
+# POÇAS DE TINTA (criadas sozinhas em cada fase)
+const PocaDeTinta := preload("res://poca_tinta.gd")
+const BlocosOcultos := preload("res://blocos_ocultos.gd")
+# Cenas em que os blocos marrom, vermelho e verde ficam invisíveis até a tinta passar
+const CENAS_COM_BLOCOS_OCULTOS := ["res://cena2.tscn"]
+const DISTANCIA_ENTRE_POCAS := 1700.0   # distância mínima entre duas poças
+const PASSO_BUSCA_POCA := 150.0         # de quanto em quanto tenta achar chão
+
+var _barra: Control
+var _pulo_duplo_usado := false
+var _dash_restante := 0.0
+var _dash_direcao := 1.0
+var _espera_dash := 0.0
+var _acumulo_recarga := 0.0
+var _proximo_som_recarga_ms := 0
+var _zonas_cristal: Array[Sprite2D] = []
+var _golpes_por_cristal := {}  # quantas vezes cada cristal já machucou (reinicia ao trocar de cena)
+
 
 # ---------------------------------------------------------------------------
 # ANIMAÇÕES
@@ -76,8 +97,10 @@ var _tween_piscar: Tween
 
 func _ready() -> void:
 	add_to_group("jogador")  # os inimigos e a tinta procuram o protagonista por este grupo
-	JUMP_VELOCITY = -sqrt(2.0 * get_gravity().length() * ALTURA_PULO)
-	_configurar_tecla_espirrar()
+	# (get_gravity() ainda vale 0 no _ready, por isso lemos a gravidade direto das configurações)
+	var gravidade := float(ProjectSettings.get_setting("physics/2d/default_gravity", 980.0))
+	JUMP_VELOCITY = -sqrt(2.0 * gravidade * ALTURA_PULO)
+	_configurar_teclas()
 	_criar_animacoes()
 	_posicao_inicial = global_position
 	var camera := get_node_or_null("Camera2D") as Camera2D
@@ -87,6 +110,10 @@ func _ready() -> void:
 		# Sem câmera na cena: usa um limite padrão abaixo do ponto inicial
 		_limite_queda_y = _posicao_inicial.y + 2000.0
 	_criar_barra_de_vida()
+	_procurar_cristais()
+	_espalhar_pocas()
+	if get_parent().scene_file_path in CENAS_COM_BLOCOS_OCULTOS:
+		get_parent().add_child.call_deferred(BlocosOcultos.new())
 
 
 func _physics_process(delta: float) -> void:
@@ -98,28 +125,48 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	# Add the gravity.
-	if not is_on_floor():
+	_espera_dash = maxf(_espera_dash - delta, 0.0)
+	if is_on_floor():
+		_pulo_duplo_usado = false
+
+	# Gravidade (não vale durante o dash)
+	if not is_on_floor() and _dash_restante <= 0.0:
 		velocity += get_gravity() * delta
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and not _espirrando:
-		velocity.y = JUMP_VELOCITY
-		Musica.efeito("pulo 1")
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("ui_left", "ui_right")
 
-	# Tecla E: espirrar tinta (só no chão e uma vez por vez)
+	# Pulo (barra de espaço) e pulo duplo
+	if (Input.is_action_just_pressed("pular") or Input.is_action_just_pressed("ui_accept")) and not _espirrando:
+		if is_on_floor():
+			velocity.y = JUMP_VELOCITY
+			Musica.efeito("pulo 1")
+		elif not _pulo_duplo_usado:
+			if _gastar_tinta(CUSTO_PULO_DUPLO):
+				_pulo_duplo_usado = true
+				velocity.y = JUMP_VELOCITY
+				Musica.efeito("jump 2")
+				if _sprite:
+					_sprite.play("subindo")
+
+	# Tecla E: espirrar tinta (só no chão e uma vez por vez). Gasta tinta.
 	if Input.is_action_just_pressed("espirrar") and is_on_floor() and not _espirrando:
-		_comecar_espirro()
+		if _gastar_tinta(CUSTO_ESPIRRO):
+			_comecar_espirro()
+
+	# Tecla Ctrl: dash para o lado em que está indo
+	if Input.is_action_just_pressed("dash") and _espera_dash <= 0.0 and _dash_restante <= 0.0 and not _espirrando:
+		_comecar_dash(direction)
 
 	# Espirrando: o protagonista fica parado
 	if _espirrando:
 		direction = 0.0
 
-	if direction:
+	if _dash_restante > 0.0:
+		_dash_restante -= delta
+		velocity.x = _dash_direcao * DASH_VELOCIDADE
+		velocity.y = 0.0
+		direction = _dash_direcao
+	elif direction:
 		velocity.x = direction * SPEED
 		_direcao_olhar = signf(direction)
 	else:
@@ -143,16 +190,88 @@ func _physics_process(delta: float) -> void:
 # Olha em que o jogador encostou neste frame. Se for uma armadilha de cristal, leva dano.
 func _verificar_armadilhas() -> void:
 	for i in get_slide_collision_count():
-		var corpo := get_slide_collision(i).get_collider() as Node
+		var colisao := get_slide_collision(i)
+		var corpo := colisao.get_collider() as CollisionObject2D
 		if corpo and corpo.is_in_group(GRUPO_ARMADILHA_CRISTAL):
-			levar_dano(DANO_CRISTAL)
+			if levar_dano(DANO_CRISTAL):
+				_registrar_golpe_de_cristal(corpo, colisao.get_collider_shape_index())
+	# Cristais que são só desenho (sem colisão) também machucam ao encostar
+	var meu_retangulo := Rect2(centro() - Vector2(30.0, 55.0), Vector2(60.0, 110.0))
+	for cristal in _zonas_cristal:
+		if not is_instance_valid(cristal):
+			continue
+		if _area_do_cristal(cristal).intersects(meu_retangulo):
+			if levar_dano(DANO_CRISTAL):
+				_golpes_por_cristal[cristal.get_instance_id()] = int(_golpes_por_cristal.get(cristal.get_instance_id(), 0)) + 1
+				if _golpes_por_cristal[cristal.get_instance_id()] >= GOLPES_PARA_ATRAVESSAR:
+					_zonas_cristal.erase(cristal)  # já pode atravessar este
+			break
+
+
+# Conta os golpes de cada cristal. No 2º golpe do MESMO cristal, a colisão dele é desligada
+# e o protagonista passa a atravessá-lo.
+func _registrar_golpe_de_cristal(corpo: CollisionObject2D, indice_da_forma: int) -> void:
+	var dono := corpo.shape_find_owner(indice_da_forma)
+	var chave := "%d_%d" % [corpo.get_instance_id(), dono]
+	_golpes_por_cristal[chave] = int(_golpes_por_cristal.get(chave, 0)) + 1
+	if _golpes_por_cristal[chave] >= GOLPES_PARA_ATRAVESSAR:
+		corpo.shape_owner_set_disabled.call_deferred(dono, true)
+
+
+# Procura os cristais da cena. Os que já têm colisão própria (um StaticBody2D filho ou pai)
+# passam a causar dano pelo contato real; só os que são puro desenho entram na lista
+# _zonas_cristal, que usa uma área pequena no meio do cristal.
+func _procurar_cristais() -> void:
+	_zonas_cristal.clear()
+	_coletar_cristais(get_parent())
+
+
+func _coletar_cristais(no: Node) -> void:
+	if no == null:
+		return
+	var desenho := no as Sprite2D
+	if desenho and desenho.texture and desenho.texture.resource_path.contains("armadilha.cristal"):
+		if not _cristal_tem_colisao(desenho):
+			_zonas_cristal.append(desenho)
+	for filho in no.get_children():
+		_coletar_cristais(filho)
+
+
+# true se o cristal já tem corpo de colisão (e, nesse caso, marca o corpo como armadilha).
+func _cristal_tem_colisao(desenho: Sprite2D) -> bool:
+	var tem := false
+	var ancestral := desenho.get_parent()
+	while ancestral != null and ancestral != get_parent():
+		if ancestral is StaticBody2D:
+			ancestral.add_to_group(GRUPO_ARMADILHA_CRISTAL)
+			tem = true
+		ancestral = ancestral.get_parent()
+	for filho in desenho.get_children():
+		if filho is StaticBody2D:
+			filho.add_to_group(GRUPO_ARMADILHA_CRISTAL)
+			tem = true
+	return tem
+
+
+# Área de dano do cristal sem colisão: só a parte realmente desenhada da imagem (cerca de
+# 27% x 28% dela, no meio), um pouco apertada. O resto da imagem é transparente.
+const AREA_DESENHADA_DO_CRISTAL := Rect2(0.4325, 0.3149, 0.2711, 0.2754)  # fração da imagem
+
+func _area_do_cristal(cristal: Sprite2D) -> Rect2:
+	var tamanho := cristal.texture.get_size()
+	var local := Rect2(
+		-tamanho * 0.5 + AREA_DESENHADA_DO_CRISTAL.position * tamanho,
+		AREA_DESENHADA_DO_CRISTAL.size * tamanho)
+	var caixa: Rect2 = cristal.get_global_transform() * local
+	return caixa.grow_individual(-caixa.size.x * 0.1, -caixa.size.y * 0.15, -caixa.size.x * 0.1, 0.0)
 
 
 # Tira vida do jogador. Outros scripts (inimigos, por exemplo) também podem chamar:
 #   corpo.levar_dano(10)
-func levar_dano(dano: int) -> void:
+# Devolve true se o dano foi aplicado (false se estava protegido).
+func levar_dano(dano: int) -> bool:
 	if _morrendo or Time.get_ticks_msec() < _invulneravel_ate_ms:
-		return  # ainda protegido do último golpe
+		return false  # ainda protegido do último golpe
 
 	vida_atual = maxi(vida_atual - dano, 0)
 	_invulneravel_ate_ms = Time.get_ticks_msec() + int(TEMPO_INVULNERAVEL * 1000.0)
@@ -162,12 +281,14 @@ func levar_dano(dano: int) -> void:
 
 	if vida_atual <= 0:
 		_morrer()
+	return true
 
 
 # Vida zerada: mostra a barra vazia um instante e renasce.
 func _morrer() -> void:
 	_morrendo = true
 	_espirrando = false
+	_dash_restante = 0.0
 	velocity.x = 0.0
 	Musica.passos(false)
 	_tocar_animacao("morrendo")
@@ -292,6 +413,10 @@ func _atualizar_animacao(direction: float) -> void:
 	if _sprite == null:
 		return
 	_sprite.flip_h = _direcao_olhar < 0.0
+	_sprite.speed_scale = 2.2 if _dash_restante > 0.0 else 1.0
+	if _dash_restante > 0.0:
+		_tocar_animacao("andando")
+		return
 	if _espirrando:
 		return  # a animação de espirro toca até o fim
 	if not is_on_floor():
@@ -305,14 +430,120 @@ func _atualizar_animacao(direction: float) -> void:
 # ---------------------------------------------------------------------------
 # ESPIRRAR TINTA (tecla E)
 
-# Cria a ação "espirrar" ligada à tecla E (assim não precisa mexer no project.godot).
-func _configurar_tecla_espirrar() -> void:
-	if InputMap.has_action("espirrar"):
+# Cria as ações de teclado por código (assim não precisa mexer no project.godot):
+#   pular = barra de espaço | espirrar = E | dash = Ctrl
+func _configurar_teclas() -> void:
+	_criar_acao("pular", KEY_SPACE)
+	_criar_acao("espirrar", KEY_E)
+	_criar_acao("dash", KEY_CTRL)
+
+
+func _criar_acao(nome: String, tecla: Key) -> void:
+	if InputMap.has_action(nome):
 		return
-	InputMap.add_action("espirrar")
+	InputMap.add_action(nome)
 	var evento := InputEventKey.new()
-	evento.physical_keycode = KEY_E
-	InputMap.action_add_event("espirrar", evento)
+	evento.physical_keycode = tecla
+	InputMap.action_add_event(nome, evento)
+
+
+# Tira tinta. Se não sobrar pelo menos 1 ponto de vida depois, não deixa (não se mata sozinho).
+func _gastar_tinta(custo: int) -> bool:
+	if vida_atual <= custo:
+		if _barra:
+			_barra.avisar()
+		return false
+	vida_atual -= custo
+	_atualizar_barra()
+	return true
+
+
+# Chamado pelas poças de tinta enquanto o protagonista está em cima delas.
+# Devolve quanto de tinta realmente entrou (a poça usa isso para saber quanto ainda tem).
+func recarregar(quantidade: float) -> float:
+	if _morrendo or vida_atual >= VIDA_MAXIMA:
+		return 0.0
+	quantidade = minf(quantidade, float(VIDA_MAXIMA - vida_atual))
+	_acumulo_recarga += quantidade
+	var inteiros := int(_acumulo_recarga)
+	if inteiros > 0:
+		_acumulo_recarga -= inteiros
+		vida_atual = mini(vida_atual + inteiros, VIDA_MAXIMA)
+		_atualizar_barra()
+	if Time.get_ticks_msec() >= _proximo_som_recarga_ms:
+		_proximo_som_recarga_ms = Time.get_ticks_msec() + 450
+		Musica.efeito("recarga")
+	return quantidade
+
+
+func _comecar_dash(direction: float) -> void:
+	# direção: a que está apertando; senão a que já estava indo; senão para onde olha
+	if direction != 0.0:
+		_dash_direcao = signf(direction)
+	elif absf(velocity.x) > 10.0:
+		_dash_direcao = signf(velocity.x)
+	else:
+		_dash_direcao = _direcao_olhar
+	_direcao_olhar = _dash_direcao
+	_dash_restante = DASH_DURACAO
+	_espera_dash = DASH_ESPERA
+	Musica.passos(false)
+	Musica.efeito("dash")
+
+
+# Procura chão em vários pontos da fase e coloca poças de tinta nele.
+func _espalhar_pocas() -> void:
+	# espera a física da cena "assentar" para os raios enxergarem o chão
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	var camera := get_node_or_null("Camera2D") as Camera2D
+	var x := centro().x + 500.0
+	var x_fim := (camera.limit_right if camera else int(x) + 4000) - 400.0
+	var altura_busca := centro().y - 100.0
+	var ultimo_x := -INF
+	var espaco := get_world_2d().direct_space_state
+
+	while x <= x_fim:
+		if x - ultimo_x >= DISTANCIA_ENTRE_POCAS:
+			var ponto := _achar_chao_livre(espaco, x, altura_busca)
+			if ponto != Vector2.INF:
+				var poca := PocaDeTinta.new()
+				poca.position = ponto
+				var cena := get_parent()
+				cena.add_child(poca)
+				cena.move_child(poca, get_index())  # desenha logo atrás do protagonista
+				ultimo_x = x
+		x += PASSO_BUSCA_POCA
+
+
+# Retorna o ponto do chão em x (ou Vector2.INF se não der para colocar poça ali).
+func _achar_chao_livre(espaco: PhysicsDirectSpaceState2D, x: float, y_inicial: float) -> Vector2:
+	var inicio := Vector2(x, y_inicial)
+	# o ponto de partida não pode estar dentro de uma rocha
+	var consulta_ponto := PhysicsPointQueryParameters2D.new()
+	consulta_ponto.position = inicio
+	consulta_ponto.collision_mask = 1
+	consulta_ponto.exclude = [get_rid()]
+	if not espaco.intersect_point(consulta_ponto, 1).is_empty():
+		return Vector2.INF
+	var raio := PhysicsRayQueryParameters2D.create(inicio, inicio + Vector2(0.0, 1500.0))
+	raio.collision_mask = 1
+	raio.exclude = [get_rid()]
+	var acerto := espaco.intersect_ray(raio)
+	if acerto.is_empty():
+		return Vector2.INF  # buraco
+	if not (acerto.collider is StaticBody2D):
+		return Vector2.INF
+	if (acerto.normal as Vector2).y > -0.85:
+		return Vector2.INF  # chão inclinado ou parede
+	var ponto: Vector2 = acerto.position
+	# longe de cristais
+	for cristal in _zonas_cristal:
+		if is_instance_valid(cristal) and _area_do_cristal(cristal).grow(220.0).has_point(ponto):
+			return Vector2.INF
+	return ponto
 
 
 func _comecar_espirro() -> void:
@@ -336,6 +567,7 @@ func _ao_terminar_animacao() -> void:
 
 
 func _lancar_tinta() -> void:
+	Musica.efeito("disparo")
 	var tinta := ProjetilTinta.new()
 	tinta.direcao = _direcao_olhar
 	var boca := Vector2(BOCA_DO_PROTAGONISTA.x * _direcao_olhar, BOCA_DO_PROTAGONISTA.y)
@@ -357,36 +589,14 @@ func _criar_barra_de_vida() -> void:
 	camada.layer = 10
 	add_child(camada)
 
-	_barra = TextureRect.new()
-	_barra.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_barra.stretch_mode = TextureRect.STRETCH_SCALE
-	_barra.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_barra.size = TAMANHO_IMAGEM_BARRA * ESCALA_BARRA
-	_barra.position = POSICAO_BARRA - INICIO_BARRA_NA_IMAGEM * ESCALA_BARRA
+	_barra = BarraTinta.new()
+	_barra.position = POSICAO_BARRA
 	camada.add_child(_barra)
 	_atualizar_barra()
 
 
 func _atualizar_barra() -> void:
-	_barra.texture = load(_arquivo_da_barra(vida_atual)) as Texture2D
-
-
-# Escolhe a imagem pela vida perdida: usa o maior valor da lista que já foi atingido.
-# Ex.: perdeu 20 -> "-20hp.png"; perdeu 100 (vida 0) -> "sem vida.png".
-func _arquivo_da_barra(vida: int) -> String:
-	if vida <= 0:
-		return PASTA_BARRA + "sem vida.png"
-	var perdida := VIDA_MAXIMA - vida
-	var escolhida := 0
-	for passo in PERDAS_DA_BARRA:
-		if perdida >= passo:
-			escolhida = passo
-	if escolhida == 0:
-		return PASTA_BARRA + "vida cheia.png"
-	if escolhida == 90:
-		return PASTA_BARRA + "-90.png"  # este arquivo não tem "hp" no nome
-	return PASTA_BARRA + "-%dhp.png" % escolhida
+	_barra.definir(float(vida_atual), float(VIDA_MAXIMA))
 
 
 # ---------------------------------------------------------------------------

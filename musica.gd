@@ -87,12 +87,15 @@ func tocar_musica(caminho: String) -> void:
 	_player_musica.play()
 
 
-# Toca um efeito sonoro uma vez. "nome" é o nome do arquivo em sounds/, sem ".mp3".
+# Toca um efeito sonoro uma vez. "nome" é o nome do arquivo em sounds/, sem ".mp3" nem ".wav".
 # Vários efeitos podem tocar ao mesmo tempo.
 func efeito(nome: String, volume_db: float = VOLUME_EFEITOS_DB) -> void:
+	# Procura primeiro "nome.mp3" e depois "nome.wav" na pasta sounds/
 	var caminho := "res://sounds/%s.mp3" % nome
 	if not ResourceLoader.exists(caminho):
-		push_warning("Musica: efeito não encontrado: " + caminho)
+		caminho = "res://sounds/%s.wav" % nome
+	if not ResourceLoader.exists(caminho):
+		push_warning("Musica: efeito não encontrado: sounds/" + nome)
 		return
 	var tocador := AudioStreamPlayer.new()
 	tocador.stream = load(caminho) as AudioStream

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cync53h66gfkb" path="res://krita/blocos e armadilhas/blocos/verde.png" id="5_y7v4v"]
 [ext_resource type="Texture2D" uid="uid://cw4kvmf8abc7v" path="res://krita/cenarios/caverna/stalactite1.png" id="9_y7v4v"]
 [ext_resource type="Script" uid="uid://bd8hfoar4lheg" path="res://area_2d_tp.gd" id="10_xx40r"]
+[ext_resource type="PackedScene" path="res://inimigo_vampira.tscn" id="20_vampira"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gq686"]
 size = Vector2(1898, 166.5)
@@ -246,3 +247,9 @@ proxima_cena = "uid://cjj7c7augs4vx"
 position = Vector2(-1223.94, 2227.1191)
 scale = Vector2(1, 1.0000005)
 shape = SubResource("RectangleShape2D_0u2xp")
+
+[node name="Vampira1" parent="." instance=ExtResource("20_vampira")]
+position = Vector2(1500, 680)
+
+[node name="Vampira2" parent="." instance=ExtResource("20_vampira")]
+position = Vector2(3300, 718)

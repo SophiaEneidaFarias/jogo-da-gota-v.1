@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://bgqbmt4hs7iu" path="res://krita/arbustos/3.png" id="17_pdvx0"]
 [ext_resource type="Script" uid="uid://bd8hfoar4lheg" path="res://area_2d_tp.gd" id="22_npipk"]
 [ext_resource type="Texture2D" uid="uid://bvt5e25byxid6" path="res://krita/cenarios/caverna/armadilha.cristal.png" id="23_gs3dp"]
+[ext_resource type="PackedScene" uid="uid://c5lmpqteldvrf" path="res://inimigo.tscn" id="30_borracha"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3jvj"]
 size = Vector2(5886.5, 105)
@@ -443,3 +444,6 @@ scale = Vector2(0.99999994, 1)
 position = Vector2(-36.63657, -31.973026)
 scale = Vector2(0.9318021, 0.95392346)
 polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)
+
+[node name="Borracha" parent="." instance=ExtResource("30_borracha")]
+position = Vector2(1900, 475)
