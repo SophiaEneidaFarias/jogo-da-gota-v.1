@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://duvyp7vwbsytw" path="res://krita/cenarios/caverna/quadrado.da.parte.de.fora.da.caverna.png" id="9_p87hl"]
 [ext_resource type="Texture2D" uid="uid://pg4ui08xmgnv" path="res://krita/arbustos/2.png" id="15_ynfs6"]
 [ext_resource type="Script" uid="uid://bd8hfoar4lheg" path="res://area_2d_tp.gd" id="16_4dgjr"]
+[ext_resource type="Texture2D" uid="uid://bvt5e25byxid6" path="res://krita/cenarios/caverna/armadilha.cristal.png" id="17_waloc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gq686"]
 size = Vector2(364, 918)
@@ -458,3 +459,55 @@ proxima_cena = "uid://bdo3b66py300w"
 position = Vector2(2133.4724, 3302.9736)
 scale = Vector2(1, 1.0000005)
 shape = SubResource("RectangleShape2D_4dgjr")
+
+[node name="Armadilha_cristal" type="Sprite2D" parent="." unique_id=43011138]
+position = Vector2(445, 582)
+scale = Vector2(0.3645161, 0.36451614)
+texture = ExtResource("17_waloc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal" unique_id=1946834908]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal/StaticBody2D" unique_id=598765522]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)
+
+[node name="Armadilha_cristal2" type="Sprite2D" parent="." unique_id=1700502281]
+position = Vector2(3973, 576)
+scale = Vector2(0.39637098, 0.39637098)
+texture = ExtResource("17_waloc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal2" unique_id=297609138]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal2/StaticBody2D" unique_id=335487685]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)
+
+[node name="Armadilha_cristal3" type="Sprite2D" parent="." unique_id=2120170397]
+position = Vector2(8595, 1806.0001)
+scale = Vector2(0.5662769, 0.66088706)
+texture = ExtResource("17_waloc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal3" unique_id=648919629]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal3/StaticBody2D" unique_id=1495703730]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)
+
+[node name="Armadilha_cristal4" type="Sprite2D" parent="." unique_id=1066849137]
+position = Vector2(9033, 1838)
+scale = Vector2(0.63467735, 0.6346774)
+texture = ExtResource("17_waloc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal4" unique_id=1696799856]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal4/StaticBody2D" unique_id=428576600]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)

@@ -142,7 +142,7 @@ position = Vector2(-250.24998, 208.83617)
 scale = Vector2(0.9999994, 0.9999994)
 shape = SubResource("RectangleShape2D_xx40r")
 
-[node name="StaticBody2Darmadilha2" type="StaticBody2D" parent="." unique_id=1336716930]
+[node name="StaticBody2Darmadilha2" type="StaticBody2D" parent="." unique_id=1336716930 groups=["armadilha_cristal"]]
 
 [node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="StaticBody2Darmadilha2" unique_id=267434744]
 polygon = PackedVector2Array(4273, 844, 4394, 855, 4403, 807, 4363, 759, 4330, 763, 4304, 756, 4282, 796)

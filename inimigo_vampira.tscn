@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://inimigo/vampira.gd" id="1_vampira"]
+
+[node name="InimigoVampira" type="Node2D"]
+scale = Vector2(0.74, 0.74)
+
+[node name="inimigo" type="CharacterBody2D" parent="."]
+scale = Vector2(0.74, 0.74)
+script = ExtResource("1_vampira")

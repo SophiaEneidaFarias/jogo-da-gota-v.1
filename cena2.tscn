@@ -5,23 +5,23 @@
 [ext_resource type="Texture2D" uid="uid://dobcua3ic86ac" path="res://krita/cenarios/cenario 2.png" id="2_af3ed"]
 [ext_resource type="Texture2D" uid="uid://dmk5by8gekg3m" path="res://krita/cenarios/rampa piso.png" id="2_kb7hd"]
 [ext_resource type="Texture2D" uid="uid://bg24vejyc50nj" path="res://krita/arvores/arvore 1.png" id="3_2r3bx"]
-[ext_resource type="Texture2D" uid="uid://bu67re0kdp7ui" path="res://krita/blocos e armadilhas/blocos/azul.png" id="3_8t4ri"]
+[ext_resource type="Texture2D" uid="uid://babn5opmvjetf" path="res://krita/blocos e armadilhas/blocos/azul.png" id="3_8t4ri"]
 [ext_resource type="Texture2D" uid="uid://bnh826hamf6xt" path="res://krita/nuvens/nuvem1.png" id="3_bmo3r"]
 [ext_resource type="Texture2D" uid="uid://dkpxtrwskpynp" path="res://krita/arvores/arvore 2.png" id="3_cw35j"]
 [ext_resource type="Texture2D" uid="uid://dthxsttbu8dtk" path="res://krita/arvores/arvore noite/fundo1.png" id="4_1n0ko"]
 [ext_resource type="Script" uid="uid://dhyy7w7ikrm5" path="res://character_body_2d.gd" id="4_8q22g"]
 [ext_resource type="Texture2D" uid="uid://c214a6bdlbhth" path="res://krita/nuvens/nuvem2.png" id="4_ny30r"]
-[ext_resource type="Texture2D" uid="uid://soongnrbkkwr" path="res://krita/blocos e armadilhas/blocos/rosa.png" id="4_weidj"]
+[ext_resource type="Texture2D" uid="uid://dqk5yqi0qgcjf" path="res://krita/blocos e armadilhas/blocos/rosa.png" id="4_weidj"]
 [ext_resource type="Texture2D" uid="uid://cloisjufsbw3e" path="res://krita/arvores/arvore noite/fundo2.png" id="4_xt65y"]
 [ext_resource type="Texture2D" uid="uid://brbjq1unfwlps" path="res://krita/nuvens/nuvem4.png" id="5_4rlel"]
 [ext_resource type="Texture2D" uid="uid://pg4ui08xmgnv" path="res://krita/arbustos/2.png" id="5_gpb3o"]
-[ext_resource type="Texture2D" uid="uid://cync53h66gfkb" path="res://krita/blocos e armadilhas/blocos/verde.png" id="5_larke"]
+[ext_resource type="Texture2D" uid="uid://di3rv57cx1c2w" path="res://krita/blocos e armadilhas/blocos/verde.png" id="5_larke"]
 [ext_resource type="Texture2D" uid="uid://bxmpqlfe8fdk2" path="res://krita/cenarios/cenario 1.png" id="5_w74hr"]
 [ext_resource type="Texture2D" uid="uid://5eqbdi1tloft" path="res://krita/tinta de teste.png" id="5_weidj"]
 [ext_resource type="Texture2D" uid="uid://0b0njs2hgbko" path="res://krita/nuvens/Sprite-0003.png" id="6_af3ed"]
 [ext_resource type="Texture2D" uid="uid://dygb02neagejh" path="res://krita/nuvens/nuvem3.png" id="6_hu8in"]
-[ext_resource type="Texture2D" uid="uid://c8d6gfg7osurg" path="res://krita/blocos e armadilhas/blocos/vermelho.png" id="6_kb7hd"]
-[ext_resource type="Texture2D" uid="uid://blgb6ka8f4djk" path="res://krita/blocos e armadilhas/blocos/marrom.png" id="10_3x5ip"]
+[ext_resource type="Texture2D" uid="uid://cji278rie0yxd" path="res://krita/blocos e armadilhas/blocos/vermelho.png" id="6_kb7hd"]
+[ext_resource type="Texture2D" uid="uid://bsycfoexo2urs" path="res://krita/blocos e armadilhas/blocos/marrom.png" id="10_3x5ip"]
 [ext_resource type="Texture2D" uid="uid://fv63sv6ty2x4" path="res://krita/cenarios/cenario 3.png" id="10_larke"]
 [ext_resource type="Texture2D" uid="uid://bgqbmt4hs7iu" path="res://krita/arbustos/3.png" id="15_8mhdg"]
 [ext_resource type="Texture2D" uid="uid://bn3xgxxboklcl" path="res://krita/arvores/arvore noite/arvore 1.png" id="17_vsung"]
@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://dksh04k10bdd7" path="res://krita/arvores/arvore3.png" id="31_vsung"]
 [ext_resource type="Texture2D" uid="uid://pudakehjh256" path="res://krita/arbustos/1.png" id="32_u5dnw"]
 [ext_resource type="Script" uid="uid://bd8hfoar4lheg" path="res://area_2d_tp.gd" id="34_u5dnw"]
+[ext_resource type="Texture2D" uid="uid://bvt5e25byxid6" path="res://krita/cenarios/caverna/armadilha.cristal.png" id="35_dk1od"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d05td"]
 size = Vector2(354, 785)
@@ -605,3 +606,29 @@ proxima_cena = "uid://bqguggbqoaljj"
 position = Vector2(1858.3668, -1339.7906)
 scale = Vector2(1, 1.0000005)
 shape = SubResource("RectangleShape2D_q8tl3")
+
+[node name="Armadilha_cristal" type="Sprite2D" parent="." unique_id=1189871689]
+position = Vector2(566.9999, 417.99988)
+scale = Vector2(0.20241937, 0.20241936)
+texture = ExtResource("35_dk1od")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal" unique_id=2061468423]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal/StaticBody2D" unique_id=2101056068]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)
+
+[node name="Armadilha_cristal2" type="Sprite2D" parent="." unique_id=736276774]
+position = Vector2(3094.0002, 476)
+scale = Vector2(0.31854835, 0.31854838)
+texture = ExtResource("35_dk1od")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal2" unique_id=712726807]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal2/StaticBody2D" unique_id=565388755]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)

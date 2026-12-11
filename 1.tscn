@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://3vdq128gjska" path="res://krita/arbustos/4.png" id="16_xt2ie"]
 [ext_resource type="Texture2D" uid="uid://bgqbmt4hs7iu" path="res://krita/arbustos/3.png" id="17_pdvx0"]
 [ext_resource type="Script" uid="uid://bd8hfoar4lheg" path="res://area_2d_tp.gd" id="22_npipk"]
+[ext_resource type="Texture2D" uid="uid://bvt5e25byxid6" path="res://krita/cenarios/caverna/armadilha.cristal.png" id="23_gs3dp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3jvj"]
 size = Vector2(5886.5, 105)
@@ -416,3 +417,29 @@ proxima_cena = "uid://bv04bo3tpvm52"
 [node name="tp" type="CollisionShape2D" parent="Area2D tp" unique_id=777674975]
 position = Vector2(5623, -91)
 shape = SubResource("RectangleShape2D_mxipx")
+
+[node name="Armadilha_cristal" type="Sprite2D" parent="." unique_id=1922087121]
+position = Vector2(788, 580)
+scale = Vector2(0.17477584, 0.22298387)
+texture = ExtResource("23_gs3dp")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal" unique_id=116662222]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal/StaticBody2D" unique_id=1440869618]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)
+
+[node name="Armadilha_cristal2" type="Sprite2D" parent="." unique_id=213102373]
+position = Vector2(1140, 596)
+scale = Vector2(0.13426454, 0.19112903)
+texture = ExtResource("23_gs3dp")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Armadilha_cristal2" unique_id=1551938]
+scale = Vector2(0.99999994, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Armadilha_cristal2/StaticBody2D" unique_id=2057423064]
+position = Vector2(-36.63657, -31.973026)
+scale = Vector2(0.9318021, 0.95392346)
+polygon = PackedVector2Array(33.352783, -358.52563, 75.1084, -115.28723, 188.44507, 33.517456, 209.32275, -252.64539, 271.95605, -398.58838, 438.97876, 196.63025, 427.04858, -121.0105, 507.57715, -387.14197, 585.1233, 102.19653, 770.041, -152.4884, 704.42505, 70.71863, 664.4177, 278.437, 254.06079, 262.44763, -226.12866, 222.38489, -65.07129, -212.58264, -23.315674, -106.70239)
