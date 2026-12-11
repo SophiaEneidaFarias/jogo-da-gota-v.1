@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cjj7c7augs4vx"]
+
+[ext_resource type="Texture2D" uid="uid://6qo16xts8yh7" path="res://krita/cenarios/caverna/cenario 1.png" id="1_alxpk"]
+[ext_resource type="Texture2D" uid="uid://bee5wgk6l1hjh" path="res://krita/cenarios/caverna/parede caverna.png" id="1_dlxya"]
+[ext_resource type="Script" uid="uid://dhyy7w7ikrm5" path="res://character_body_2d.gd" id="3_3xit7"]
+[ext_resource type="Texture2D" uid="uid://5eqbdi1tloft" path="res://krita/tinta de teste.png" id="4_t1cwn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gq686"]
+size = Vector2(250.5, 933)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3jvj"]
+size = Vector2(404, 1983)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_njmgu"]
+radius = 56.854435
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e57bo"]
+size = Vector2(90.49999, 65.84002)
+
+[node name="Cenafinal" type="Node2D" unique_id=1699568673]
+
+[node name="StaticBody2Dfundocaverna" type="StaticBody2D" parent="." unique_id=246724993]
+
+[node name="caverna" type="Sprite2D" parent="StaticBody2Dfundocaverna" unique_id=1354456798]
+position = Vector2(1004.25006, 481)
+scale = Vector2(0.6301312, 0.4282258)
+texture = ExtResource("1_dlxya")
+
+[node name="caverna" type="Sprite2D" parent="StaticBody2Dfundocaverna/caverna" unique_id=2077282227]
+position = Vector2(3156.3623, 200.91458)
+scale = Vector2(1.1013558, 1.2598177)
+texture = ExtResource("1_dlxya")
+
+[node name="caverna" type="Sprite2D" parent="StaticBody2Dfundocaverna/caverna/caverna" unique_id=722097690]
+position = Vector2(3156.3623, 20.821533)
+scale = Vector2(1.1013558, 1.1145813)
+texture = ExtResource("1_dlxya")
+
+[node name="chao" type="StaticBody2D" parent="." unique_id=216137259]
+position = Vector2(-1723, 2)
+
+[node name="Cenario4" type="Sprite2D" parent="chao" unique_id=1577247248]
+position = Vector2(5981, 1071)
+scale = Vector2(0.5577253, 0.7774193)
+texture = ExtResource("1_alxpk")
+
+[node name="Cenario3" type="Sprite2D" parent="chao" unique_id=1239009971]
+position = Vector2(5489, 812)
+scale = Vector2(0.2343216, 0.28810486)
+texture = ExtResource("1_alxpk")
+
+[node name="Cenario7" type="Sprite2D" parent="chao" unique_id=903946894]
+position = Vector2(5460.0005, 936)
+scale = Vector2(0.24320208, 0.28418323)
+texture = ExtResource("1_alxpk")
+
+[node name="Cenario6" type="Sprite2D" parent="chao" unique_id=958108841]
+position = Vector2(6126, 727)
+scale = Vector2(0.32923838, 0.26700905)
+texture = ExtResource("1_alxpk")
+
+[node name="Cenario5" type="Sprite2D" parent="chao" unique_id=677623961]
+position = Vector2(2718, 1000)
+scale = Vector2(0.7337924, 0.63076496)
+texture = ExtResource("1_alxpk")
+
+[node name="Cenario2" type="Sprite2D" parent="chao" unique_id=94291153]
+position = Vector2(4526, 965)
+scale = Vector2(0.31641957, 0.5547736)
+texture = ExtResource("1_alxpk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chao" unique_id=1148397988]
+position = Vector2(1761, 450)
+shape = SubResource("RectangleShape2D_gq686")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="chao" unique_id=111579597]
+polygon = PackedVector2Array(1885, 754, 5003, 761, 5261, 712, 5488, 708, 5631, 632, 6706, 632, 6717, 1094, 1892, 1105)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="chao" unique_id=1645143596]
+position = Vector2(6870, 450)
+shape = SubResource("RectangleShape2D_b3jvj")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=263782378]
+position = Vector2(706, 526)
+scale = Vector2(1, 0.9720537)
+collision_mask = 3
+floor_constant_speed = true
+floor_snap_length = 90.0
+script = ExtResource("3_3xit7")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1627560332]
+position = Vector2(-249.00002, 187.23225)
+scale = Vector2(1.7066665, 1.680291)
+texture = ExtResource("4_t1cwn")
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=885957139]
+position = Vector2(-66.000015, -112.13372)
+rotation = 0.08734977
+scale = Vector2(1.0402408, 0.9610081)
+limit_left = 3
+limit_top = -4
+limit_right = 5109
+limit_bottom = 1173
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1173313587]
+position = Vector2(-246.99998, 164.59991)
+shape = SubResource("CircleShape2D_njmgu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="player" unique_id=915688306]
+position = Vector2(-250.24998, 208.83617)
+scale = Vector2(0.9999994, 0.9999994)
+shape = SubResource("RectangleShape2D_e57bo")
