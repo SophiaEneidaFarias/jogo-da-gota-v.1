@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://csyubl01mxbbn"]
+
+[ext_resource type="Script" uid="uid://bgqslio1y3d3r" path="res://bullets.gd" id="1_0kh5h"]
+[ext_resource type="Texture2D" uid="uid://clabb8bmnh3ts" path="res://protagonista/prota.espirrando/projetiu/1.png" id="2_7tujb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_begvm"]
+size = Vector2(104, 61)
+
+[node name="Projetiu" type="Node2D" unique_id=1242286793]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=585418678]
+position = Vector2(-15, -7)
+script = ExtResource("1_0kh5h")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=689479656]
+position = Vector2(197, -132)
+texture = ExtResource("2_7tujb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D/Sprite2D" unique_id=995830666]
+position = Vector2(-185, 110.5)
+shape = SubResource("RectangleShape2D_begvm")
