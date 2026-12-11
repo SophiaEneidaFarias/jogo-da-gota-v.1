@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dvuurteb0ey2h"]
+
+[ext_resource type="Script" uid="uid://bcfhd0g8yxw2f" path="res://script/camera_2d.gd" id="1_vtqqv"]
+
+[node name="Camera" type="Camera2D" unique_id=2132192837 groups=["prota"]]
+position_smoothing_enabled = true
+script = ExtResource("1_vtqqv")

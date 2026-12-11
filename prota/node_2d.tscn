@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cjf0gsp182rmm"]
+
+[ext_resource type="PackedScene" uid="uid://phhrrp5bh3o7" path="res://entidade/prota.tscn" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://dvuurteb0ey2h" path="res://entidade/camera_2d.tscn" id="2_0e48y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5nsj"]
+size = Vector2(1547.5, 100)
+
+[node name="Node2D" type="Node2D" unique_id=2001048211]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=806570844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=470389689]
+position = Vector2(750.25, 332)
+shape = SubResource("RectangleShape2D_g5nsj")
+
+[node name="prota" parent="." unique_id=1638035679 instance=ExtResource("1_wtcfe")]
+position = Vector2(160, 126)
+
+[node name="Camera" parent="prota" unique_id=2132192837 instance=ExtResource("2_0e48y")]
