@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://c5lmpqteldvrf"]
+
+[ext_resource type="Script" uid="uid://dig0wklsvbaoj" path="res://inimigo/borracha/character_body_2d.gd" id="1_nlsia"]
+[ext_resource type="Texture2D" uid="uid://dgvivi5flkc10" path="res://inimigo/borracha/andando/1.parado.png" id="2_5kqd4"]
+[ext_resource type="Texture2D" uid="uid://b0t0vak0egvik" path="res://inimigo/borracha/andando/4.png" id="3_nlsia"]
+[ext_resource type="Texture2D" uid="uid://cgfkjepi5unch" path="res://inimigo/borracha/andando/5.png" id="4_rje2e"]
+[ext_resource type="Texture2D" uid="uid://dgr6ic2iv5cqa" path="res://inimigo/borracha/andando/6.png" id="5_j3o11"]
+[ext_resource type="Texture2D" uid="uid://dkaadihyfag6o" path="res://inimigo/borracha/andando/7.png" id="6_hfjy2"]
+[ext_resource type="Texture2D" uid="uid://dvtwa1atgyimo" path="res://inimigo/borracha/andando/8.png" id="7_6shk2"]
+[ext_resource type="Texture2D" uid="uid://bkrl7dtwl2bds" path="res://inimigo/borracha/andando/3.png" id="8_h3lbi"]
+[ext_resource type="Texture2D" uid="uid://bj3wrr3qaap0f" path="res://inimigo/borracha/andando/2.png" id="9_yg83w"]
+[ext_resource type="Texture2D" uid="uid://bfo8yaevolly7" path="res://inimigo/borracha/ataque/1.parado.png" id="10_0k0yy"]
+[ext_resource type="Texture2D" uid="uid://cd7ggnnq7rx8g" path="res://inimigo/borracha/andando/10.parado.png" id="10_r7oqh"]
+[ext_resource type="Texture2D" uid="uid://bgct06pk1x1mx" path="res://inimigo/borracha/ataque/2.png" id="11_8yqa2"]
+[ext_resource type="Texture2D" uid="uid://b8mvavmb1fljg" path="res://inimigo/borracha/ataque/3.png" id="12_r7oqh"]
+[ext_resource type="Texture2D" uid="uid://h6rkqs58o5yx" path="res://inimigo/borracha/ataque/4.png" id="13_120iu"]
+[ext_resource type="Texture2D" uid="uid://obypc7g0163r" path="res://inimigo/borracha/ataque/5.png" id="14_f22bu"]
+[ext_resource type="Texture2D" uid="uid://b2bsjdvxophvt" path="res://inimigo/borracha/ataque/6.png" id="15_un2rq"]
+[ext_resource type="Texture2D" uid="uid://b8ysg54tjt0wo" path="res://inimigo/borracha/ataque/7.png" id="16_xdwp2"]
+[ext_resource type="Texture2D" uid="uid://c8imiu37thrma" path="res://inimigo/borracha/ataque/8.png" id="17_e7kb5"]
+[ext_resource type="Texture2D" uid="uid://cw5qj16h0wh0j" path="res://inimigo/borracha/ataque/9.png" id="18_fgniu"]
+[ext_resource type="Texture2D" uid="uid://cxgocbcwqat8x" path="res://inimigo/borracha/ataque/10.png" id="19_x34wy"]
+[ext_resource type="Texture2D" uid="uid://cejoqi2sbfk8" path="res://inimigo/borracha/ataque/11.png" id="20_xejj7"]
+[ext_resource type="Texture2D" uid="uid://cjnmv4rfcr2lk" path="res://inimigo/borracha/ataque/12.png" id="21_0i725"]
+[ext_resource type="Texture2D" uid="uid://c55qfqlsxye26" path="res://inimigo/borracha/ataque/13.png" id="22_ycce0"]
+[ext_resource type="Texture2D" uid="uid://book0kbhykptn" path="res://inimigo/borracha/ataque/14.png" id="23_jtt6f"]
+[ext_resource type="Texture2D" uid="uid://lgrt0ybrk4vq" path="res://inimigo/borracha/ataque/15.parado.png" id="24_kgvri"]
+[ext_resource type="Texture2D" uid="uid://c63001dtinpex" path="res://inimigo/borracha/lentidão.tinta.na.cara/1.png" id="25_mspu4"]
+[ext_resource type="Texture2D" uid="uid://b3litiywlh4dm" path="res://inimigo/borracha/lentidão.tinta.na.cara/2.png" id="26_rw1u0"]
+[ext_resource type="Texture2D" uid="uid://dhr3tej8aoki4" path="res://inimigo/borracha/lentidão.tinta.na.cara/3.png" id="27_7t4rd"]
+[ext_resource type="Texture2D" uid="uid://dglmr0ljy12on" path="res://inimigo/borracha/lentidão.tinta.na.cara/4.png" id="28_x3hoh"]
+[ext_resource type="Texture2D" uid="uid://cjrc3mi0bweqd" path="res://inimigo/borracha/lentidão.tinta.na.cara/5.png" id="29_b65th"]
+[ext_resource type="Texture2D" uid="uid://cbs437l38phc7" path="res://inimigo/borracha/lentidão.tinta.na.cara/6.png" id="31_120iu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3sy6q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5kqd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_yg83w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_h3lbi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_nlsia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rje2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_j3o11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hfjy2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6shk2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_r7oqh")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_0k0yy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_8yqa2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_r7oqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_120iu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_f22bu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_un2rq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xdwp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_e7kb5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_fgniu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_x34wy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_xejj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_0i725")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_ycce0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_jtt6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_kgvri")
+}],
+"loop": 0,
+"name": &"atacando",
+"speed": 17.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_mspu4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_rw1u0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_7t4rd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_x3hoh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_b65th")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_120iu")
+}],
+"loop": 1,
+"name": &"lentidao",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_0k0yy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_8yqa2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_r7oqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_8yqa2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0k0yy")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ntxa3"]
+size = Vector2(285.3224, 658.4363)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3yaaw"]
+radius = 303.33914
+height = 1577.0544
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w11f4"]
+radius = 126.0044
+height = 518.6268
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8yqa2"]
+radius = 45.653748
+height = 310.44556
+
+[node name="Inimigo" type="Node2D" unique_id=2004719259]
+scale = Vector2(0.74, 0.74)
+
+[node name="inimigo" type="CharacterBody2D" parent="." unique_id=2033693249]
+scale = Vector2(0.74, 0.74)
+script = ExtResource("1_nlsia")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="inimigo" unique_id=1491006644]
+position = Vector2(-4, 13)
+scale = Vector2(0.74, 0.74)
+sprite_frames = SubResource("SpriteFrames_3sy6q")
+animation = &"andando"
+frame_progress = 0.73146224
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="inimigo" unique_id=1553907099]
+position = Vector2(-4.9382715, -9.876544)
+scale = Vector2(0.74, 0.74)
+shape = SubResource("RectangleShape2D_ntxa3")
+
+[node name="RayCast2D" type="RayCast2D" parent="inimigo" unique_id=1694246936]
+position = Vector2(-126.00438, 211.83344)
+scale = Vector2(0.74, 0.74)
+target_position = Vector2(-1122.8357, 4.9355774)
+
+[node name="Area2D" type="Area2D" parent="inimigo" unique_id=939883377]
+position = Vector2(-585, -62)
+scale = Vector2(0.74, 0.74)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="inimigo/Area2D" unique_id=557814063]
+position = Vector2(55.14482, 49.234997)
+rotation = 4.574508
+scale = Vector2(0.74, 0.74)
+shape = SubResource("CapsuleShape2D_3yaaw")
+
+[node name="Hitbox" type="Area2D" parent="inimigo" unique_id=652447709]
+position = Vector2(253.83492, -73.04602)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="inimigo/Hitbox" unique_id=1187638122]
+position = Vector2(-261.13953, 62.089123)
+shape = SubResource("CapsuleShape2D_w11f4")
+
+[node name="HitboxAtaque" type="Area2D" parent="inimigo" unique_id=369372131]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="inimigo/HitboxAtaque" unique_id=1691681522]
+position = Vector2(-184.4412, 0)
+shape = SubResource("CapsuleShape2D_8yqa2")
